@@ -1,0 +1,105 @@
+.lang-switch {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 2px;
+  border-radius: 8px;
+  background: rgb(255 255 255 / 8%);
+  isolation: isolate;
+}
+
+.lang-thumb {
+  position: absolute;
+  z-index: -1;
+  top: 2px;
+  bottom: 2px;
+  left: 2px;
+  width: calc(50% - 2px);
+  border-radius: 6px;
+  background: rgb(255 255 255 / 18%);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 25%);
+  transition: transform 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+  view-transition-name: lang-thumb;
+}
+
+.lang-switch[data-lang='en'] .lang-thumb {
+  transform: translateX(100%);
+}
+
+.lang-switch button {
+  position: relative;
+  min-width: 30px;
+  height: 22px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: rgb(243 239 231 / 55%);
+  font: 600 11px var(--sans);
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: color 0.25s;
+  font-size: 12px;
+  min-height: 28px;
+}
+
+.lang-switch button.on {
+  color: #fff;
+}
+
+.lang-switch button:focus-visible {
+  outline: 2px solid #e8622c;
+  outline-offset: 1px;
+}
+
+/* Смена языка: старые тексты растворяются с размытием, новые проявляются */
+::view-transition-old(root) {
+  animation: langOut 0.28s ease-in both;
+}
+
+::view-transition-new(root) {
+  animation: langIn 0.38s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes langOut {
+  to {
+    opacity: 0;
+    filter: blur(6px);
+  }
+}
+
+@keyframes langIn {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lang-thumb {
+    transition: none;
+  }
+}
+
+/* Подложка переключателя едет отдельно — морф между старым и новым положением */
+
+::view-transition-group(lang-thumb) {
+  animation-duration: 0.35s;
+  animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+::view-transition-old(lang-thumb) {
+  display: none;
+}
+
+::view-transition-new(lang-thumb) {
+  animation: none;
+}
+
+@media (pointer: coarse) {
+  .lang-switch button {
+    height: 28px;
+    min-width: 36px;
+  }
+}

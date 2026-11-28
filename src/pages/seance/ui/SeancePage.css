@@ -1,0 +1,181 @@
+.link {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.promo {
+  display: flex;
+  justify-content: center;
+  gap: 36px;
+  background: var(--ink);
+  color: #fff;
+  font: 500 11px var(--sans);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 9px var(--pad);
+  view-transition-name: store-promo;
+}
+
+.promo a {
+  color: var(--sig);
+}
+
+.hdr {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 18px var(--pad);
+  background: rgb(255 255 255 / 92%);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  view-transition-name: store-header;
+}
+
+.hdr-l {
+  display: flex;
+  gap: 26px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@media (hover: hover) {
+  .hdr-l a:hover,
+  .link:hover {
+    color: var(--muted);
+  }
+}
+
+.logo {
+  position: relative;
+  font: 800 30px/1 var(--sans);
+  letter-spacing: 0.12em;
+}
+
+.logo i {
+  position: absolute;
+  right: -12px;
+  top: -2px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--sig);
+}
+
+.hdr-r {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 24px;
+}
+
+.hdr .lang-switch {
+  background: #f2f2f2;
+  border-radius: 0;
+}
+
+.hdr .lang-switch button {
+  color: var(--muted);
+  border-radius: 0;
+}
+
+.hdr .lang-switch button.on {
+  background: var(--ink);
+  color: #fff;
+}
+
+.cart-btn.bump {
+  animation: bump 0.5s var(--ease);
+  color: var(--sig);
+}
+
+@keyframes bump {
+  40% {
+    transform: scale(1.15);
+  }
+}
+
+@media (width <= 980px) {
+  .promo span:nth-child(2) {
+    display: none;
+  }
+
+  .hdr {
+    grid-template-columns: auto 1fr;
+  }
+
+  .hdr-l {
+    display: none;
+  }
+
+  .logo {
+    font-size: 24px;
+  }
+}
+
+@media (width <= 600px) {
+  .promo {
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 16px;
+    font-size: 10px;
+  }
+
+  .promo span:first-child {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .promo a {
+    white-space: nowrap;
+  }
+
+  .hdr-r {
+    gap: 14px;
+  }
+}
+
+/* Смена языка: шапка и промо-полоса меняются мгновенно, без растворения */
+::view-transition-old(store-header),
+::view-transition-old(store-promo) {
+  display: none;
+}
+
+::view-transition-new(store-header),
+::view-transition-new(store-promo) {
+  animation: none;
+}
+
+.hdr-r .link {
+  white-space: nowrap;
+}
+
+/* «Поиск» в демо не подключён, поэтому на узком экране его можно спрятать */
+@media (width <= 380px) {
+  .hdr {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .logo {
+    font-size: 20px;
+  }
+
+  .hdr-r {
+    gap: 10px;
+  }
+
+  .hdr-r .link:not(.cart-btn) {
+    display: none;
+  }
+}

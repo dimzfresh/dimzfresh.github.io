@@ -1,0 +1,390 @@
+.m-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px 10px;
+}
+
+.m-grid button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #f3efe7;
+  cursor: pointer;
+}
+
+.m-grid span {
+  font-size: 11.5px;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.m-grid button:active .app-ic {
+  transform: scale(0.9);
+}
+
+.m-dock {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  z-index: 50;
+  display: flex;
+  justify-content: space-around;
+  padding: 12px;
+  border-radius: 30px;
+  background: rgb(40 40 48 / 60%);
+  backdrop-filter: blur(26px);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 10%);
+  bottom: max(6px, env(safe-area-inset-bottom));
+}
+
+.m-dock button,
+.m-dock a {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-decoration: none;
+  color: #fff;
+  cursor: pointer;
+}
+
+.m-widgets {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 16px;
+  margin-bottom: 22px;
+}
+
+.m-wg {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.m-wg:first-child {
+  grid-column: 1 / -1;
+}
+
+.m-wg figcaption {
+  text-align: center;
+  font: 500 11.5px var(--sans);
+  color: rgb(243 239 231 / 70%);
+}
+
+.ios-wg {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  padding: 14px;
+  color: #f6f2ea;
+  text-align: left;
+  background: rgb(38 36 44 / 62%);
+  backdrop-filter: blur(28px) saturate(1.6);
+  box-shadow:
+    inset 0 0 0 0.5px rgb(255 255 255 / 14%),
+    0 12px 30px -14px rgb(0 0 0 / 60%);
+}
+
+.wg-profile {
+  padding: 16px;
+  background: radial-gradient(90% 120% at 0% 0%, rgb(232 98 44 / 32%), transparent 60%), rgb(38 36 44 / 62%);
+}
+
+.wgp-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.wgp-ava {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 66px;
+  height: 66px;
+  line-height: 0;
+}
+
+.wgp-ava .avatar {
+  display: block;
+}
+
+.wgp-ava i {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #3ddc84;
+  border: 3px solid #3a2c2a;
+  box-shadow: 0 0 8px rgb(61 220 132 / 50%);
+}
+
+.wgp-head b {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.wgp-head small {
+  display: block;
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: rgb(246 242 234 / 60%);
+}
+
+.wgp-head small + small {
+  color: #ffa766;
+}
+
+.wgp-head .wgp-years {
+  margin-top: 3px;
+  font: 10.5px var(--sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(246 242 234 / 50%);
+}
+
+.wgp-quote {
+  margin: 12px 0 14px;
+  font: 600 21px/1.1 var(--sans);
+  letter-spacing: -0.025em;
+}
+
+.wgp-quote em {
+  font: italic 400 1.12em/1 var(--serif);
+}
+
+.wgp-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  font: 600 14px var(--sans);
+  color: #f6f2ea;
+  background: rgb(255 255 255 / 14%);
+}
+
+.pill.accent {
+  flex: 1;
+  background: #f6f2ea;
+  color: #121216;
+}
+
+.pill:active {
+  transform: scale(0.96);
+}
+
+.wg-status,
+.wg-latest {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.wg-status small {
+  font: 600 12px var(--sans);
+  text-transform: capitalize;
+  color: #ff8a4c;
+}
+
+.wg-status b {
+  font: 300 46px/1 var(--sans);
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.wg-status span {
+  display: flex;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  align-items: flex-start;
+}
+
+.wg-status span i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #3ddc84;
+  box-shadow: 0 0 8px #3ddc84;
+  margin-top: 0.45em;
+}
+
+.wg-status em {
+  font-style: normal;
+  font-size: 11.5px;
+  color: rgb(246 242 234 / 68%);
+}
+
+.wg-latest {
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  width: 100%;
+  background: radial-gradient(100% 80% at 100% 0%, rgb(91 140 255 / 35%), transparent 65%), rgb(38 36 44 / 62%);
+}
+
+.wg-latest small {
+  margin-top: auto;
+  font: 600 11px var(--sans);
+  color: rgb(246 242 234 / 55%);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.wg-latest b {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.wg-latest span {
+  font-size: 12.5px;
+  color: rgb(246 242 234 / 60%);
+}
+
+.wg-latest:active {
+  transform: scale(0.97);
+}
+
+.m-folder {
+  margin-bottom: 22px;
+}
+
+.m-folder h2 {
+  margin: 0 0 12px 4px;
+  font: 600 13px var(--sans);
+  color: rgb(243 239 231 / 60%);
+  letter-spacing: 0.02em;
+}
+
+@media (width >= 600px) {
+  .m-widgets {
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 18px 22px;
+    align-items: stretch;
+  }
+
+  .m-wg:first-child {
+    grid-column: auto;
+  }
+
+  .m-wg .ios-wg {
+    flex: 1;
+  }
+
+  .wg-status,
+  .wg-latest {
+    aspect-ratio: auto;
+    min-height: 200px;
+  }
+
+  .wgp-quote {
+    font-size: 24px;
+    margin: 8px 0;
+  }
+
+  .m-grid {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 26px 18px;
+  }
+
+  .m-grid .app-ic {
+    --ic: 76px;
+  }
+
+  .m-grid span {
+    font-size: 13px;
+  }
+
+  .m-folder h2 {
+    font-size: 15px;
+  }
+
+  .m-dock {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    gap: 18px;
+    padding: 12px 18px;
+  }
+}
+
+.wgp-actions .pill {
+  white-space: nowrap;
+}
+
+.wgp-actions .pill:not(.accent) {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wgp-actions .pill.accent {
+  flex: 1 0 auto;
+}
+
+/* Виджеты одной высоты: подпись есть у всех, у визитки — пустая (держит место) */
+.m-wg figcaption:empty::before {
+  content: '\00a0';
+}
+
+@media (width <= 599px) {
+  .m-widgets {
+    row-gap: 10px;
+  }
+
+  .m-wg:first-child figcaption:empty {
+    display: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .pill {
+    min-height: 44px;
+  }
+}
+
+a.wg-status {
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.2s var(--ease);
+}
+
+a.wg-status:active {
+  transform: scale(0.97);
+}
+
+.wgp-years,
+.m-grid span,
+.m-wg figcaption {
+  font-size: 12px;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .ios-wg,
+  .m-dock {
+    backdrop-filter: none;
+    background: #18181d;
+  }
+}

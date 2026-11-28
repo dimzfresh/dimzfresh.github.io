@@ -1,0 +1,38 @@
+.app-ic {
+  --s: var(--ic, var(--ic-size, 56px));
+
+  width: var(--s);
+  height: var(--s);
+  border-radius: calc(var(--s) * 0.235);
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  object-fit: cover;
+  color: #fff;
+  box-shadow:
+    0 6px 14px -6px rgb(0 0 0 / 55%),
+    inset 0 0 0 0.5px rgb(255 255 255 / 18%);
+}
+
+.app-ic.glyph {
+  font-size: calc(var(--s) * var(--ic-font, 0.5));
+  font-family: var(--sans);
+  font-weight: 600;
+  line-height: 1;
+  overflow: hidden;
+}
+
+/* мягкий блик сверху — одинаковый для всех иконок */
+.app-ic.glyph::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(255 255 255 / 22%), rgb(255 255 255 / 0%) 48%);
+  pointer-events: none;
+}
+
+.app-ic svg {
+  position: relative;
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 18%));
+}

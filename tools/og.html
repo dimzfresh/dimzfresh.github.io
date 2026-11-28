@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>OG preview</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Превью ссылки 1200×630: tools/og.html → public/og.jpg (см. tools/README.md) */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      html,
+      body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+      }
+      body {
+        position: relative;
+        font-family: 'Inter Tight', sans-serif;
+        color: #f3efe7;
+        -webkit-font-smoothing: antialiased;
+        background:
+          radial-gradient(70% 90% at 85% 10%, rgba(232, 98, 44, 0.32), transparent 60%),
+          radial-gradient(60% 80% at 0% 100%, rgba(108, 78, 223, 0.25), transparent 60%), #0c0c10;
+      }
+      .grid {
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(rgba(243, 239, 231, 0.07) 1px, transparent 1px);
+        background-size: 22px 22px;
+      }
+      .bar {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 46px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 28px;
+        background: rgba(20, 20, 26, 0.6);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        font-size: 16px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+      }
+      .brand i {
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: conic-gradient(from 200deg, #e8622c, #f6c768, #e8622c);
+        box-shadow: 0 0 12px rgba(232, 98, 44, 0.7);
+      }
+      .status {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: rgba(243, 239, 231, 0.75);
+        font-size: 15px;
+      }
+      .status i {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #3ddc84;
+        box-shadow: 0 0 10px #3ddc84;
+      }
+      .main {
+        position: absolute;
+        left: 64px;
+        top: 104px;
+        right: 64px;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 40px;
+        align-items: center;
+      }
+      .ava {
+        width: 196px;
+        height: 196px;
+        border-radius: 50%;
+        object-fit: cover;
+        box-shadow:
+          0 0 0 6px #0c0c10,
+          0 0 0 10px #e8622c,
+          0 30px 60px -20px rgba(232, 98, 44, 0.6);
+      }
+      .name {
+        font: 700 58px/1 'Inter Tight';
+        letter-spacing: -0.035em;
+      }
+      .role {
+        margin-top: 12px;
+        font-size: 24px;
+        color: rgba(243, 239, 231, 0.72);
+      }
+      .studio {
+        margin-top: 4px;
+        font-size: 24px;
+        color: #ffa766;
+      }
+      .meta {
+        margin-top: 14px;
+        font:
+          500 16px 'IBM Plex Mono',
+          monospace;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: rgba(243, 239, 231, 0.5);
+      }
+      .claim {
+        position: absolute;
+        left: 64px;
+        bottom: 120px;
+        font: 600 50px/1.02 'Inter Tight';
+        letter-spacing: -0.035em;
+      }
+      .claim em {
+        font:
+          italic 400 1.12em/1 'Instrument Serif',
+          serif;
+        color: #ffa766;
+      }
+      .dock {
+        position: absolute;
+        left: 64px;
+        bottom: 34px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 14px;
+        border-radius: 20px;
+        background: rgba(30, 30, 38, 0.6);
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+      }
+      .dock img,
+      .dock span {
+        width: 52px;
+        height: 52px;
+        border-radius: 13px;
+        object-fit: cover;
+        box-shadow: 0 6px 14px -6px rgba(0, 0, 0, 0.6);
+      }
+      .dock span {
+        display: grid;
+        place-items: center;
+        background: #0a0a0a;
+        font: 800 26px 'Inter Tight';
+        color: #fff;
+      }
+      .dock b {
+        margin-left: 8px;
+        font:
+          500 15px 'IBM Plex Mono',
+          monospace;
+        color: rgba(243, 239, 231, 0.6);
+        letter-spacing: 0.02em;
+      }
+      .url {
+        position: absolute;
+        right: 64px;
+        bottom: 50px;
+        font:
+          500 20px 'IBM Plex Mono',
+          monospace;
+        color: rgba(243, 239, 231, 0.8);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="grid"></div>
+    <div class="bar">
+      <span class="brand"><i></i>freshApps</span><span class="status"><i></i>Берём новые проекты</span>
+    </div>
+    <div class="main">
+      <img class="ava" src="/assets/avatar.jpg" alt="" />
+      <div>
+        <div class="name">Дмитрий Зябликов</div>
+        <div class="role">Fullstack Product Engineer</div>
+        <div class="studio">основатель студии freshApps</div>
+        <div class="meta">10+ лет в IT · iOS · Android · веб · бэкенд · AI</div>
+      </div>
+    </div>
+    <div class="claim">Создаём продукты —<br /><em>от идеи до релиза.</em></div>
+    <div class="dock">
+      <img src="/assets/hypso-icon.png" alt="" /><img src="/assets/cal-icon.png" alt="" /><img
+        src="/assets/sash-icon.png"
+        alt=""
+      /><span>S</span>
+      <b>Hypso · Календуй · HeySasha · SÉANCE</b>
+    </div>
+    <div class="url">dimzfresh.github.io</div>
+  </body>
+</html>

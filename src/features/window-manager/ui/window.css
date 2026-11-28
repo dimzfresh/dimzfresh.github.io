@@ -1,0 +1,192 @@
+.os-win {
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--bg);
+  color: var(--fg);
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 8%),
+    0 30px 80px -20px rgb(0 0 0 / 65%),
+    0 8px 24px -8px rgb(0 0 0 / 40%);
+  transition: box-shadow 0.3s;
+}
+
+.os-win.focused {
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 14%),
+    0 40px 100px -20px rgb(0 0 0 / 75%),
+    0 10px 30px -8px rgb(0 0 0 / 45%);
+}
+
+.os-win.maximized {
+  inset: 42px 10px 100px;
+  width: auto;
+  height: auto;
+}
+
+.win-bar {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 14px;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 88%, var(--fg) 4%);
+}
+
+.win-bar:active {
+  cursor: grabbing;
+}
+
+.win-title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  text-align: center;
+  pointer-events: none;
+  font: 500 13px var(--sans);
+  color: var(--muted);
+}
+
+.os-win.focused .win-title {
+  color: var(--fg);
+}
+
+.win-lights {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 10px;
+}
+
+.win-lights button {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  background: #555;
+  transition: filter 0.2s;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+/* Как в macOS: значки появляются на всех трёх кнопках при наведении на группу или фокусе с клавиатуры */
+.l-glyph {
+  width: 8px;
+  height: 8px;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+
+.l-close .l-glyph {
+  color: #4c0002;
+}
+
+.l-min .l-glyph {
+  color: #985700;
+}
+
+.l-max .l-glyph {
+  color: #006500;
+}
+
+.win-lights:hover .l-glyph,
+.win-lights:focus-within .l-glyph {
+  opacity: 1;
+}
+
+.win-lights:hover .l-close,
+.win-lights:focus-within .l-close {
+  background: #ff5f57;
+}
+
+.win-lights:hover .l-min,
+.win-lights:focus-within .l-min {
+  background: #febc2e;
+}
+
+.win-lights:hover .l-max,
+.win-lights:focus-within .l-max {
+  background: #28c840;
+}
+
+.os-win.focused .l-close {
+  background: #ff5f57;
+}
+
+.os-win.focused .l-min {
+  background: #febc2e;
+}
+
+.os-win.focused .l-max {
+  background: #28c840;
+}
+
+@media (hover: hover) {
+  .win-lights button:hover {
+    filter: brightness(0.92);
+  }
+}
+
+.win-lights button:focus-visible {
+  outline: 2px solid #e8622c;
+  outline-offset: 2px;
+}
+
+.win-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  container-type: inline-size;
+  scrollbar-width: thin;
+}
+
+.win-resize {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 18px;
+  height: 18px;
+  cursor: nwse-resize;
+  z-index: 2;
+  touch-action: none;
+  background: linear-gradient(
+    135deg,
+    transparent 55%,
+    color-mix(in srgb, var(--fg) 30%, transparent) 55% 62%,
+    transparent 62% 72%,
+    color-mix(in srgb, var(--fg) 30%, transparent) 72% 79%,
+    transparent 79%
+  );
+}
+
+.os-win[hidden] {
+  display: none;
+}
+
+.os-win:focus {
+  outline: none;
+}
+
+.os-win:focus-visible {
+  outline: 2px solid #e8622c;
+  outline-offset: 2px;
+}
+
+/* Кнопки окна: видимый размер прежний, зона клика 28px */
+
+.win-lights button::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+}

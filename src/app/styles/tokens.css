@@ -1,0 +1,62 @@
+:root {
+  --signal: #e8622c;
+  --paper: #fff;
+  --carbon: #0a0a0a;
+  --hairline: #e4e4e4;
+}
+
+:root,
+[data-theme='ink'] {
+  --bg: #0c0c10;
+  --fg: #f3efe7;
+  --muted: #8d8b95;
+  --line: rgb(255 255 255 / 10%);
+  --accent: #f3efe7;
+  --card: rgb(255 255 255 / 4%);
+  --sans: 'Inter Tight', system-ui, -apple-system, sans-serif;
+  --serif: 'Instrument Serif', georgia, serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --display: var(--sans);
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --pad: clamp(20px, 5vw, 72px);
+}
+
+[data-theme='hypso'] {
+  --bg: #121419;
+  --fg: #e9eeff;
+  --muted: #7d88a8;
+  --line: #262b35;
+  --accent: #5b8cff;
+  --card: #1a1d23;
+  --display: 'IBM Plex Sans', var(--sans);
+}
+
+[data-theme='cal'] {
+  --bg: #141239;
+  --fg: #fff;
+  --muted: #aaa5dc;
+  --line: rgb(195 186 255 / 16%);
+  --accent: #f6c768;
+  --card: rgb(99 102 241 / 14%);
+  --display: 'Nunito', var(--sans);
+}
+
+[data-theme='sash'] {
+  --bg: #f0ece8;
+  --fg: #232323;
+  --muted: #6e6a66;
+  --line: rgb(35 35 35 / 12%);
+  --accent: #ff5a1f;
+  --card: #fff;
+  --display: 'Inter Tight', var(--sans);
+}
+
+[data-theme='seance'] {
+  --bg: var(--paper);
+  --fg: var(--carbon);
+  --muted: #707070;
+  --line: var(--hairline);
+  --accent: var(--signal);
+  --card: #f2f2f2;
+  --display: var(--sans);
+}

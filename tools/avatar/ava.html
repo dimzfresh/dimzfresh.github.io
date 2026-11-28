@@ -1,0 +1,54 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      * {
+        margin: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 480px;
+        height: 480px;
+        overflow: hidden;
+        background: #0f0e13;
+      }
+      .bg {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(60% 60% at 78% 18%, rgba(232, 98, 44, 0.55), transparent 62%),
+          radial-gradient(55% 55% at 8% 92%, rgba(108, 78, 223, 0.38), transparent 62%),
+          radial-gradient(80% 70% at 50% 45%, #2a2230, #121016 75%);
+      }
+      .grid {
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(rgba(243, 239, 231, 0.08) 1px, transparent 1px);
+        background-size: 16px 16px;
+        -webkit-mask: radial-gradient(70% 70% at 50% 40%, transparent 35%, #000 80%);
+      }
+      img {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 480px;
+        height: 480px;
+        filter: drop-shadow(10px -4px 18px rgba(255, 140, 70, 0.3)) drop-shadow(-8px 6px 22px rgba(120, 90, 255, 0.22))
+          contrast(1.06) saturate(1.05) brightness(1.03);
+      }
+      .vig {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(90% 90% at 50% 40%, transparent 60%, rgba(0, 0, 0, 0.45));
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bg"></div>
+    <div class="grid"></div>
+    <img src="cut.png" alt="" />
+    <div class="vig"></div>
+  </body>
+</html>
