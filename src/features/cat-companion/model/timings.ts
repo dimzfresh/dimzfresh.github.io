@@ -1,0 +1,9 @@
+export const HOLD_MS = 380;
+export const SLEEP_MS = 25_000;
+export const DOUBLE_TAP_MS = 320;
+export const MOOD_SETTLE_MS = 1400;
+export const BLINK_EVERY_MS = 3400;
+export const BLINK_MS = 160;
+export const HEART_STREAM_MS = 280;
+export const PARTICLE_LIFE_MS = 1800;
+export const PARTICLE_STAGGER_MS = 55;

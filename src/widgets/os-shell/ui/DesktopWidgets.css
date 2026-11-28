@@ -1,0 +1,185 @@
+.widgets {
+  position: absolute;
+  left: 32px;
+  top: 52px;
+  bottom: 108px;
+  width: min(420px, 34vw);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  z-index: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  padding-bottom: 0;
+}
+
+.wg {
+  border-radius: 22px;
+  padding: 22px;
+  background: rgb(22 22 28 / 92%);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 8%),
+    0 20px 50px -20px rgb(0 0 0 / 60%);
+}
+
+.wg-k {
+  margin: 14px 0 10px;
+  font: 11px var(--sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(243 239 231 / 55%);
+}
+
+.wg-who {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: -4px 0 12px;
+  font-size: 13.5px;
+  line-height: 1.35;
+  color: rgb(243 239 231 / 70%);
+}
+
+.wg-who .wg-byline {
+  color: #ffa766;
+}
+
+.wg-who .wg-years {
+  margin-top: 4px;
+  font: 11px var(--sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(243 239 231 / 65%);
+}
+
+.wg-hello h1 {
+  font: 600 clamp(28px, 2.6vw, 40px)/1 var(--sans);
+  letter-spacing: -0.035em;
+  margin: 0 0 12px;
+}
+
+.wg-hello h1 em {
+  font: italic 400 1.1em/1 var(--serif);
+}
+
+.wg-sub {
+  margin: 0 0 18px;
+  color: rgb(243 239 231 / 70%);
+  font-size: 15px;
+}
+
+.wg-cta {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.wg-cta .btn {
+  padding: 11px 18px;
+  font-size: 14px;
+}
+
+.wg-projects .wg-k {
+  margin-top: 0;
+}
+
+.wg-projects ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.wg-projects button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 8px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+@media (hover: hover) {
+  .wg-projects button:hover {
+    background: rgb(255 255 255 / 7%);
+  }
+}
+
+.wg-projects b {
+  display: block;
+  font-size: 14px;
+}
+
+.wg-projects small {
+  font-size: 12px;
+  color: rgb(243 239 231 / 55%);
+}
+
+.wg-projects i {
+  margin-left: auto;
+  font-style: normal;
+  color: rgb(243 239 231 / 40%);
+}
+
+.widgets::-webkit-scrollbar {
+  display: none;
+}
+
+.widgets > .wg {
+  flex: none;
+}
+
+@media (height <= 820px) {
+  .wg {
+    padding: 18px;
+  }
+
+  .wg-hello h1 {
+    font-size: clamp(24px, 2.2vw, 32px);
+  }
+
+  .wg-sub {
+    font-size: 14px;
+    margin-bottom: 14px;
+  }
+
+  .wg-projects button {
+    padding: 6px 8px;
+  }
+}
+
+.wg-id {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 18px;
+  margin: 2px 0 16px;
+}
+
+.wg-id .wg-k {
+  margin: 0 0 6px;
+}
+
+.wg-id .wg-who {
+  margin: 0;
+}
+
+.wg-k,
+.wg-who .wg-years {
+  font-size: 12px;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .wg {
+    backdrop-filter: none;
+    background: #18181d;
+  }
+}

@@ -1,0 +1,1345 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=430" />
+    <meta name="robots" content="noindex" />
+    <title>Скриншоты для App Store</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=EB+Garamond:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Генератор: shots.html?app=seance|sash&n=1..5 → кадр 430×932 (×3 = 1290×2796, iPhone 6,9"). */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      html,
+      body {
+        width: 430px;
+        height: 932px;
+        overflow: hidden;
+      }
+      body {
+        font-family: 'Inter Tight', sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .shot {
+        position: relative;
+        width: 430px;
+        height: 932px;
+        overflow: hidden;
+        background: var(--bg);
+        color: var(--fg);
+      }
+      .head {
+        padding: 62px 32px 0;
+        position: relative;
+        z-index: 2;
+      }
+      .kick {
+        font: 600 11px 'Inter Tight';
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        opacity: 0.7;
+        margin-bottom: 14px;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .kick i {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--acc);
+      }
+      h1 {
+        font: 800 44px/0.95 'Inter Tight';
+        letter-spacing: -0.035em;
+        text-transform: uppercase;
+      }
+      h1 em {
+        font: italic 400 1.12em/1 'Instrument Serif';
+        text-transform: none;
+        letter-spacing: -0.01em;
+        color: var(--acc);
+      }
+      .sash h1 {
+        font:
+          400 50px/0.98 'EB Garamond',
+          serif;
+        text-transform: none;
+        letter-spacing: -0.01em;
+      }
+      .sash h1 em {
+        font: italic 400 1em/1 'EB Garamond';
+        color: var(--acc);
+      }
+      .sash .kick {
+        font-family: 'IBM Plex Mono';
+        letter-spacing: 0.1em;
+      }
+      .phone {
+        position: absolute;
+        left: 50%;
+        top: 262px;
+        width: 334px;
+        height: 724px;
+        translate: -50% 0;
+        border-radius: 56px;
+        background: #0b0b0b;
+        padding: 11px;
+        box-shadow:
+          0 40px 80px -24px rgba(0, 0, 0, 0.5),
+          inset 0 0 0 2px #333;
+      }
+      .phone.tilt {
+        rotate: -6deg;
+        top: 280px;
+        left: 54%;
+      }
+      .phone::before {
+        content: '';
+        position: absolute;
+        top: 22px;
+        left: 50%;
+        translate: -50% 0;
+        width: 100px;
+        height: 30px;
+        border-radius: 20px;
+        background: #000;
+        z-index: 9;
+      }
+      .scr {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        border-radius: 45px;
+        overflow: hidden;
+        background: #fff;
+        color: #0a0a0a;
+        padding: 58px 16px 0;
+      }
+      .status {
+        position: absolute;
+        top: 20px;
+        left: 30px;
+        right: 28px;
+        display: flex;
+        justify-content: space-between;
+        font: 600 14px 'Inter Tight';
+        z-index: 8;
+      }
+      .status i {
+        font-style: normal;
+        letter-spacing: 1px;
+      }
+      .deco {
+        position: absolute;
+        font: 800 300px/1 'Inter Tight';
+        letter-spacing: -0.06em;
+        color: rgba(255, 255, 255, 0.05);
+        bottom: -40px;
+        left: -20px;
+      }
+
+      /* SÉANCE */
+      .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px;
+      }
+      .brand {
+        font: 800 20px 'Inter Tight';
+        letter-spacing: 0.12em;
+      }
+      .bag {
+        font: 700 11px 'Inter Tight';
+        letter-spacing: 0.12em;
+      }
+      .bag b {
+        display: inline-grid;
+        place-items: center;
+        min-width: 17px;
+        height: 17px;
+        border-radius: 9px;
+        background: #e8622c;
+        color: #fff;
+        font-size: 10px;
+        margin-left: 3px;
+      }
+      .back {
+        width: 34px;
+        height: 34px;
+        border: 1px solid #e4e4e4;
+        display: grid;
+        place-items: center;
+        font-size: 15px;
+      }
+      .tile {
+        background: #eaeaea;
+        display: grid;
+        place-items: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .launch {
+        height: 300px;
+      }
+      .launch svg {
+        width: 86%;
+        transform: rotate(-8deg) translateY(-14px);
+      }
+      .tag {
+        position: absolute;
+        left: 10px;
+        top: 10px;
+        font: 700 9px 'Inter Tight';
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #e8622c;
+        background: #fff;
+        padding: 5px 8px;
+      }
+      .tmr {
+        position: absolute;
+        right: 10px;
+        top: 10px;
+        font: 500 10px 'IBM Plex Mono';
+        background: #0a0a0a;
+        color: #fff;
+        padding: 5px 8px;
+      }
+      .cap {
+        position: absolute;
+        left: 12px;
+        bottom: 12px;
+      }
+      .cap small {
+        font: 800 9px 'Inter Tight';
+        letter-spacing: 0.14em;
+      }
+      .cap b {
+        display: block;
+        font: 800 21px/1 'Inter Tight';
+        text-transform: uppercase;
+        letter-spacing: -0.02em;
+        margin-top: 3px;
+      }
+      .lbl {
+        font: 700 10px 'Inter Tight';
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        margin: 16px 0 8px;
+        display: flex;
+        justify-content: space-between;
+      }
+      .cd {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+      }
+      .cd div {
+        border: 1px solid #e4e4e4;
+        text-align: center;
+        padding: 8px 0;
+      }
+      .cd b {
+        display: block;
+        font: 600 24px/1 'IBM Plex Mono';
+      }
+      .cd span {
+        font-size: 9px;
+        color: #707070;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+      }
+      .sizes {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 4px;
+      }
+      .sizes span {
+        border: 1px solid #e4e4e4;
+        text-align: center;
+        padding: 9px 0;
+        font: 600 12px 'Inter Tight';
+      }
+      .sizes .on {
+        background: #0a0a0a;
+        color: #fff;
+        border-color: #0a0a0a;
+      }
+      .sizes .out {
+        color: #c4c4c4;
+        text-decoration: line-through;
+      }
+      .cta {
+        margin-top: 12px;
+        background: #0a0a0a;
+        color: #fff;
+        text-align: center;
+        padding: 15px;
+        font: 700 11px 'Inter Tight';
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+      .cta.orange {
+        background: #e8622c;
+      }
+      .hero {
+        margin: -58px -16px 0;
+        height: 330px;
+      }
+      .hero svg {
+        width: 70%;
+      }
+      .hero .top {
+        position: absolute;
+        top: 56px;
+        left: 16px;
+        right: 16px;
+      }
+      .b10 {
+        display: block;
+        margin-top: 14px;
+        font: 800 10px 'Inter Tight';
+        letter-spacing: 0.14em;
+      }
+      .ttl {
+        font: 800 24px/1 'Inter Tight';
+        text-transform: uppercase;
+        letter-spacing: -0.02em;
+        margin: 4px 0;
+      }
+      .meta {
+        font-size: 12px;
+        color: #707070;
+        margin-bottom: 10px;
+      }
+      .pass div {
+        display: flex;
+        justify-content: space-between;
+        padding: 9px 0;
+        border-bottom: 1px solid #e4e4e4;
+        font-size: 12.5px;
+      }
+      .pass div:first-child {
+        font: 700 10px 'Inter Tight';
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+      .pass span {
+        color: #707070;
+      }
+      .pass div:first-child span {
+        color: inherit;
+      }
+      .bigp {
+        font: 800 54px/1 'Inter Tight';
+        letter-spacing: -0.04em;
+        margin: 4px 0 16px;
+      }
+      .bar {
+        display: flex;
+        height: 14px;
+        gap: 2px;
+        margin-bottom: 12px;
+      }
+      .bar i {
+        flex: var(--w) 0 0;
+        background: var(--c);
+      }
+      .rows div {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 0;
+        border-bottom: 1px solid #e4e4e4;
+        font-size: 14px;
+      }
+      .rows i {
+        width: 11px;
+        height: 11px;
+        background: var(--c);
+      }
+      .rows b {
+        margin-left: auto;
+      }
+      .rows small {
+        display: block;
+        color: #707070;
+        font-size: 11px;
+      }
+      .note {
+        margin-top: 14px;
+        background: #f4f4f4;
+        padding: 13px;
+        font-size: 12.5px;
+        line-height: 1.45;
+      }
+      .lock {
+        position: absolute;
+        inset: 0;
+        border-radius: 45px;
+        background: radial-gradient(120% 80% at 50% 0%, #6a6a6a, #111 70%);
+        color: #fff;
+        text-align: center;
+        padding: 74px 14px 0;
+      }
+      .lock .t {
+        font: 600 84px/1 'Inter Tight';
+        letter-spacing: -0.03em;
+      }
+      .lock .d {
+        font-size: 16px;
+        opacity: 0.85;
+        margin: 6px 0 30px;
+      }
+      .la {
+        text-align: left;
+        border-radius: 26px;
+        background: rgba(0, 0, 0, 0.6);
+        padding: 15px;
+      }
+      .la .r {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+      }
+      .la .lg {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        background: #fff;
+        color: #0a0a0a;
+        display: grid;
+        place-items: center;
+        font: 800 20px 'Inter Tight';
+      }
+      .la b {
+        display: block;
+        font-size: 14px;
+      }
+      .la span {
+        font-size: 12px;
+        opacity: 0.7;
+      }
+      .la em {
+        margin-left: auto;
+        font: 500 24px 'IBM Plex Mono';
+        font-style: normal;
+        color: #e8622c;
+      }
+      .la .pr {
+        height: 5px;
+        border-radius: 3px;
+        background: rgba(255, 255, 255, 0.15);
+        margin-top: 14px;
+        overflow: hidden;
+      }
+      .la .pr i {
+        display: block;
+        height: 100%;
+        width: 72%;
+        background: #e8622c;
+      }
+      .notif {
+        margin-top: 10px;
+        text-align: left;
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.16);
+        padding: 13px 15px;
+        font-size: 13px;
+      }
+      .notif b {
+        display: block;
+      }
+      .line {
+        display: grid;
+        grid-template-columns: 62px 1fr auto;
+        gap: 11px;
+        padding: 11px 0;
+        border-bottom: 1px solid #e4e4e4;
+        font-size: 13px;
+        align-items: center;
+      }
+      .line .tile {
+        width: 62px;
+        height: 74px;
+      }
+      .line svg {
+        width: 82%;
+      }
+      .line small {
+        display: block;
+        font: 800 9px 'Inter Tight';
+        letter-spacing: 0.14em;
+      }
+      .line em {
+        display: block;
+        font-style: normal;
+        color: #707070;
+        font-size: 11px;
+      }
+      .dim {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.3);
+      }
+      .paysheet {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: #fff;
+        border-radius: 30px 30px 0 0;
+        padding: 20px 20px 34px;
+        box-shadow: 0 -20px 50px rgba(0, 0, 0, 0.25);
+        font-family: -apple-system, 'Inter Tight';
+      }
+      .paysheet .h {
+        display: flex;
+        justify-content: space-between;
+        font-weight: 600;
+        font-size: 19px;
+        margin-bottom: 12px;
+      }
+      .paysheet .h span {
+        font-weight: 500;
+        font-size: 14px;
+        color: #007aff;
+      }
+      .paysheet .row {
+        display: flex;
+        justify-content: space-between;
+        font-size: 13px;
+        padding: 9px 0;
+        border-bottom: 1px solid #eee;
+      }
+      .paysheet .row span {
+        color: #888;
+      }
+      .paysheet .tot {
+        display: flex;
+        justify-content: space-between;
+        font-size: 20px;
+        font-weight: 600;
+        margin: 14px 0 18px;
+      }
+      .side {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        color: #666;
+      }
+      .side .bt {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 3px solid #007aff;
+        display: grid;
+        place-items: center;
+        color: #007aff;
+        font-size: 18px;
+      }
+
+      /* HeySasha */
+      .s-scr {
+        background: #fff;
+        color: #222325;
+        font-family: 'IBM Plex Sans';
+      }
+      .s-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 18px;
+      }
+      .s-logo {
+        font: italic 400 26px 'EB Garamond';
+      }
+      .s-logo b {
+        color: #e3271d;
+        font-weight: 400;
+      }
+      .s-av {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: #ebf1f5;
+        display: grid;
+        place-items: center;
+        font-size: 14px;
+      }
+      .s-h {
+        font: 400 30px/1.05 'EB Garamond';
+        margin-bottom: 8px;
+      }
+      .s-sub {
+        font-size: 13px;
+        color: #717680;
+        margin-bottom: 20px;
+      }
+      .s-field {
+        border: 1px solid #cbcbcb;
+        border-radius: 20px;
+        padding: 16px;
+        font-size: 15px;
+        line-height: 1.4;
+        min-height: 150px;
+        position: relative;
+      }
+      .s-field .caret {
+        display: inline-block;
+        width: 2px;
+        height: 18px;
+        background: #e3271d;
+        vertical-align: -3px;
+      }
+      .wave {
+        display: flex;
+        align-items: center;
+        gap: 3px;
+        height: 54px;
+        margin: 22px 0;
+        justify-content: center;
+      }
+      .wave i {
+        width: 4px;
+        border-radius: 2px;
+        background: #e3271d;
+      }
+      .mic {
+        width: 84px;
+        height: 84px;
+        border-radius: 50%;
+        background: #e3271d;
+        margin: 0 auto;
+        display: grid;
+        place-items: center;
+        box-shadow:
+          0 0 0 12px rgba(227, 39, 29, 0.12),
+          0 0 0 26px rgba(227, 39, 29, 0.06);
+      }
+      .mic svg {
+        width: 30px;
+      }
+      .s-hint {
+        text-align: center;
+        font: 12px 'IBM Plex Mono';
+        color: #717680;
+        margin-top: 30px;
+      }
+      .s-chip {
+        display: inline-block;
+        background: #ebf1f5;
+        padding: 7px 12px;
+        border-radius: 99px;
+        font-size: 12px;
+        margin: 0 4px 6px 0;
+      }
+      .sl {
+        border-radius: 14px;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        aspect-ratio: 4/5;
+        background: var(--b);
+        color: var(--f);
+        box-shadow:
+          0 0 0 1px rgba(0, 0, 0, 0.06),
+          0 14px 26px -14px rgba(0, 0, 0, 0.35);
+      }
+      .sl small {
+        font: 10px 'IBM Plex Mono';
+        opacity: 0.6;
+      }
+      .sl h4 {
+        font: 400 25px/1.02 'EB Garamond';
+      }
+      .sl h4 em {
+        font-style: italic;
+        color: var(--a);
+      }
+      .sl b {
+        font: 600 40px/1 'IBM Plex Sans';
+        color: var(--a);
+      }
+      .sl p {
+        font: 500 15px/1.3 'IBM Plex Sans';
+      }
+      .carousel {
+        display: flex;
+        gap: 10px;
+        margin: 0 -16px;
+        padding: 0 16px;
+      }
+      .carousel .sl {
+        width: 230px;
+        flex: none;
+      }
+      .dots {
+        display: flex;
+        gap: 5px;
+        justify-content: center;
+        margin: 14px 0;
+      }
+      .dots i {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #cbcbcb;
+      }
+      .dots i:first-child {
+        background: #222325;
+        width: 18px;
+        border-radius: 3px;
+      }
+      .s-btn {
+        background: #222325;
+        color: #fff;
+        text-align: center;
+        padding: 15px;
+        border-radius: 99px;
+        font-weight: 600;
+        font-size: 15px;
+      }
+      .s-btn.red {
+        background: #e3271d;
+      }
+      .s-ok {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        color: #717680;
+        margin-bottom: 14px;
+      }
+      .s-ok i {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: #b5ce4f;
+        display: grid;
+        place-items: center;
+        font-style: normal;
+        font-size: 11px;
+        color: #fff;
+      }
+      .editor .sl {
+        width: 100%;
+      }
+      .toolbar {
+        position: absolute;
+        left: 12px;
+        right: 12px;
+        bottom: 26px;
+        background: #fff;
+        border-radius: 22px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        padding: 12px;
+      }
+      .pal {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 12px;
+      }
+      .pal i {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: var(--c);
+        box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1);
+      }
+      .pal i.on {
+        box-shadow:
+          0 0 0 2px #fff,
+          0 0 0 4px #222325;
+      }
+      .tools {
+        display: flex;
+        justify-content: space-around;
+        font-size: 11px;
+        color: #717680;
+        text-align: center;
+      }
+      .tools div {
+        display: grid;
+        gap: 3px;
+        justify-items: center;
+      }
+      .tools b {
+        font-size: 18px;
+        color: #222325;
+        font-weight: 500;
+      }
+      .tools .on b,
+      .tools .on {
+        color: #e3271d;
+      }
+      .sel {
+        outline: 2px dashed #221ee6;
+        outline-offset: 4px;
+        border-radius: 4px;
+      }
+      .tgrid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .tgrid .sl {
+        padding: 12px;
+      }
+      .tgrid .sl h4 {
+        font-size: 18px;
+      }
+      .tgrid span {
+        display: block;
+        font-size: 11px;
+        color: #717680;
+        margin-top: 5px;
+      }
+      .tabs {
+        display: flex;
+        gap: 6px;
+        margin-bottom: 14px;
+      }
+      .tabs span {
+        padding: 7px 13px;
+        border-radius: 99px;
+        background: #ebf1f5;
+        font-size: 12px;
+      }
+      .tabs .on {
+        background: #222325;
+        color: #fff;
+      }
+      .exp {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: #fff;
+        border-radius: 28px 28px 0 0;
+        padding: 18px 18px 30px;
+        box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.2);
+      }
+      .exp h5 {
+        font: 600 17px 'IBM Plex Sans';
+        margin-bottom: 4px;
+      }
+      .exp p {
+        font-size: 12px;
+        color: #717680;
+        margin-bottom: 14px;
+      }
+      .apps {
+        display: flex;
+        gap: 14px;
+        margin-bottom: 16px;
+      }
+      .apps div {
+        display: grid;
+        justify-items: center;
+        gap: 5px;
+        font-size: 10.5px;
+        color: #717680;
+      }
+      .apps i {
+        width: 52px;
+        height: 52px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        color: #fff;
+        font-style: normal;
+        font-weight: 700;
+        font-size: 18px;
+      }
+      .thumbs {
+        display: flex;
+        gap: 6px;
+        margin: 0 -16px 0;
+        padding: 0 16px;
+      }
+      .thumbs .sl {
+        width: 92px;
+        flex: none;
+        padding: 8px;
+        border-radius: 9px;
+      }
+      .thumbs .sl h4 {
+        font-size: 11px;
+      }
+      .thumbs .sl p {
+        font-size: 8px;
+      }
+      .thumbs .sl b {
+        font-size: 18px;
+      }
+      .thumbs .sl small {
+        font-size: 6px;
+      }
+
+      /* SÉANCE: фото и новые экраны */
+      .pimg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .launch .pimg {
+        object-fit: contain;
+        inset: 6% 6% 18%;
+        width: 88%;
+        height: 76%;
+      }
+      .hero .pimg {
+        object-fit: contain;
+      }
+      .deco {
+        position: absolute;
+        left: -10px;
+        right: -10px;
+        top: 150px;
+        font: 800 150px/0.8 'Inter Tight';
+        letter-spacing: -0.05em;
+        color: var(--fg);
+        opacity: 0.07;
+        white-space: nowrap;
+        z-index: 1;
+      }
+      .seance .head {
+        z-index: 3;
+      }
+      .seance .phone {
+        z-index: 2;
+      }
+      .tabbar {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        display: flex;
+        justify-content: space-around;
+        padding: 12px 6px 26px;
+        background: #fff;
+        border-top: 1px solid #e4e4e4;
+        font: 600 9px 'Inter Tight';
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #9a9a9a;
+      }
+      .tabbar .on {
+        color: #0a0a0a;
+      }
+      .fit-row,
+      .price-head {
+        display: grid;
+        grid-template-columns: 74px 1fr;
+        gap: 12px;
+        align-items: center;
+      }
+      .fit-row .tile,
+      .price-head .tile {
+        height: 92px;
+      }
+      .params {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+      }
+      .params div {
+        border: 1px solid #e4e4e4;
+        padding: 10px;
+      }
+      .params span {
+        display: block;
+        font-size: 10px;
+        color: #707070;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+      .params b {
+        font-size: 15px;
+      }
+      .reco {
+        margin: 14px 0;
+        background: #0a0a0a;
+        color: #fff;
+        padding: 16px;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 2px 14px;
+        align-items: center;
+      }
+      .reco small {
+        grid-column: 1 / -1;
+        font: 700 9px 'Inter Tight';
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #e8622c;
+      }
+      .reco b {
+        font: 800 52px/1 'Inter Tight';
+      }
+      .reco span {
+        font-size: 12px;
+        opacity: 0.8;
+        line-height: 1.4;
+      }
+      .fitbar {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 10px;
+        color: #707070;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+      .fitbar i {
+        flex: 1;
+        height: 4px;
+        background: #e4e4e4;
+        position: relative;
+      }
+      .fitbar em {
+        position: absolute;
+        top: -5px;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: #e8622c;
+      }
+      .jr-hero {
+        height: 290px;
+      }
+      .jr-hero .pimg {
+        object-fit: contain;
+        inset: 4% 20% 26%;
+        width: 60%;
+        height: 70%;
+      }
+      .jr-cap {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: 14px;
+        background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
+        color: #fff;
+      }
+      .jr-cap small {
+        font: 700 9px 'Inter Tight';
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #e8622c;
+      }
+      .jr-cap b {
+        display: block;
+        font: italic 400 26px/1.02 'Instrument Serif';
+        margin-top: 4px;
+      }
+      .look {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 5px;
+      }
+      .look .tile {
+        height: 88px;
+      }
+      .look-sum {
+        display: flex;
+        justify-content: space-between;
+        padding: 12px 0;
+        border-bottom: 1px solid #e4e4e4;
+        font-size: 13px;
+      }
+      .fav {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px 8px;
+      }
+      .fav .tile {
+        height: 170px;
+      }
+      .fav small {
+        display: block;
+        margin-top: 7px;
+        font: 800 9px 'Inter Tight';
+        letter-spacing: 0.14em;
+      }
+      .fav b {
+        display: block;
+        font-size: 12px;
+        font-weight: 500;
+      }
+      .fav em {
+        font-style: normal;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .heart {
+        position: absolute;
+        right: 8px;
+        top: 6px;
+        font-style: normal;
+        color: #e8622c;
+        font-size: 16px;
+        z-index: 2;
+      }
+      .back-in,
+      .soon {
+        position: absolute;
+        left: 8px;
+        bottom: 8px;
+        font: 700 8px 'Inter Tight';
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        padding: 5px 7px;
+        z-index: 2;
+      }
+      .back-in {
+        background: #e8622c;
+        color: #fff;
+      }
+      .soon {
+        background: #fff;
+      }
+      .lock .notif + .notif {
+        margin-top: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script src="seance-data.js"></script>
+    <script>
+      const q = new URLSearchParams(location.search),
+        app = q.get('app') || 'seance',
+        n = +(q.get('n') || 1);
+      const status = (dark) =>
+        `<div class="status" style="color:${dark ? '#fff' : '#0A0A0A'}"><span>9:41</span><i>▂▄▆ ◠ ▮</i></div>`;
+      let s;
+      if (app === 'seance') {
+        const { items, rub, part, splitNames, splitColors } = SEANCE;
+        const by = (id) => items.find((i) => i.id === id),
+          L = by('sneaker');
+        const top = (back, cart = 0) =>
+          `<div class="top">${back ? '<div class="back">←</div>' : '<div class="brand">SÉANCE</div>'}<div class="bag">BAG${cart ? `<b>${cart}</b>` : ''}</div></div>`;
+        const tabbar = (on = 0) =>
+          `<div class="tabbar">${['Главная', 'Релизы', 'Журнал', 'Избранное', 'Профиль'].map((t, i) => `<span class="${i === on ? 'on' : ''}">${t}</span>`).join('')}</div>`;
+        s = {
+          1: {
+            bg: '#0A0A0A',
+            fg: '#fff',
+            acc: '#E8622C',
+            kick: 'SÉANCE · релизы',
+            h: 'Редкие вещи —<br><em>людям, а не ботам</em>',
+            deco: 'SÉANCE',
+            scr: `${status()}${top()}<div class="tile launch">${L.svg}<span class="tag">● Релиз</span><span class="tmr">07:42:18</span><div class="cap"><small>${L.brand}</small><b>${L.name}</b></div></div>
+          <div class="lbl"><span>До конца записи</span><span>300 пар</span></div><div class="cd"><div><b>07</b><span>ч</span></div><div><b>42</b><span>мин</span></div><div><b>18</b><span>сек</span></div></div>
+          <div class="lbl"><span>Размер EU</span></div><div class="sizes">${L.sizes.map((z) => `<span class="${z === '42' ? 'on' : ''} ${L.soldOut.includes(z) ? 'out' : ''}">${z}</span>`).join('')}</div><div class="cta orange">Записаться · EU 42</div>`,
+          },
+          2: {
+            bg: '#B9AE8E',
+            fg: '#0A0A0A',
+            acc: '#fff',
+            kick: 'Паспорт вещи',
+            h: 'Знаешь всё<br><em>до примерки</em>',
+            deco: 'COAT',
+            scr: ((
+              it,
+            ) => `<div class="tile hero">${status()}${top(true)}${it.svg}</div><span class="b10">${it.brand}</span><div class="ttl">${it.name}</div><div class="meta">${it.colorway} · ${rub(it.price)}</div>
+          <div class="pass"><div><span>Паспорт вещи</span><span>Тираж ${it.ed}</span></div>${it.pass.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('')}</div>`)(
+              by('coat'),
+            ),
+          },
+          3: {
+            bg: '#EAEAEA',
+            fg: '#0A0A0A',
+            acc: '#E8622C',
+            kick: 'Подбор размера',
+            h: 'Размер —<br><em>с первого раза</em>',
+            deco: 'FIT',
+            scr: ((
+              it,
+            ) => `${status()}${top(true)}<div class="fit-row"><div class="tile fit-img">${it.svg}</div><div><span class="b10" style="margin:0">${it.brand}</span><div class="ttl" style="font-size:18px">${it.name}</div><div class="meta">${it.colorway}</div></div></div>
+          <div class="lbl"><span>Ваши параметры</span><span>изменить</span></div>
+          <div class="params"><div><span>Рост</span><b>182 см</b></div><div><span>Вес</span><b>76 кг</b></div><div><span>Посадка</span><b>Свободнее</b></div></div>
+          <div class="reco"><small>Рекомендуем</small><b>L</b><span>Так носят 78% покупателей с вашими параметрами. Возврат по размеру — 4%.</span></div>
+          <div class="fitbar"><span>Узко</span><i><em style="left:62%"></em></i><span>Свободно</span></div>
+          <div class="cta">В корзину · L</div>`)(by('hoodie')),
+          },
+          4: {
+            bg: '#E8622C',
+            fg: '#0A0A0A',
+            acc: '#fff',
+            kick: 'Честная цена',
+            h: 'Видно,<br><em>из чего цена</em>',
+            deco: '₽',
+            scr: ((
+              it,
+            ) => `${status()}${top(true)}<div class="price-head"><div class="tile">${it.svg}</div><div><span class="b10" style="margin:0">${it.brand}</span><div class="ttl" style="font-size:18px">${it.name}</div></div></div><div class="bigp">${rub(it.price)}</div>
+          <div class="bar">${it.split.map((p, k) => `<i style="--w:${p};--c:${splitColors[k]}"></i>`).join('')}</div>
+          <div class="rows">${it.split.map((p, k) => `<div style="--c:${splitColors[k]}"><i></i><div>${splitNames[k]}<small>${p}% цены</small></div><b>${rub(part(it, k))}</b></div>`).join('')}</div>
+          <div class="note">Фабрика в&nbsp;Кимрах получит <b>${rub(part(it, 1))}</b> с&nbsp;этой пары.</div>`)(
+              by('boot'),
+            ),
+          },
+          5: {
+            bg: '#0A0A0A',
+            fg: '#fff',
+            acc: '#E8622C',
+            kick: 'Журнал',
+            h: 'Истории вещей,<br><em>а не баннеры</em>',
+            deco: 'JOURNAL',
+            scr: `${status()}${top()}<div class="jr-hero tile">${by('coat').svg}<div class="jr-cap"><small>Журнал · 6 мин</small><b>Плащ, который переживёт три моды</b></div></div>
+          <div class="lbl"><span>Собрать образ</span><span>4 вещи</span></div>
+          <div class="look">${['coat', 'hoodie', 'cargo', 'boot'].map((id) => `<div class="tile">${by(id).svg}</div>`).join('')}</div>
+          <div class="look-sum"><span>Весь образ</span><b>${rub(['coat', 'hoodie', 'cargo', 'boot'].reduce((a, id) => a + by(id).price, 0))}</b></div>
+          ${tabbar(2)}`,
+          },
+          6: {
+            bg: '#1A1A1A',
+            fg: '#fff',
+            acc: '#E8622C',
+            kick: 'Live Activity',
+            h: 'Релиз — прямо<br><em>на экране блокировки</em>',
+            deco: '07:42',
+            scr: `<div class="lock">${status(true)}<div class="t">9:41</div><div class="d">Пятница, 27 ноября</div>
+          <div class="la"><div class="r"><div class="lg">S</div><div><b>${L.name}</b><span>запись закроется через</span></div><em>07:42</em></div><div class="pr"><i></i></div></div>
+          <div class="notif"><b>SÉANCE</b>Вы в списке на Runner 01 «Ash», EU 42. Итоги завтра в 10:00.</div>
+          <div class="notif"><b>SÉANCE</b>Шапка Merino снова в наличии — ваш размер One size.</div></div>`,
+          },
+          7: {
+            bg: '#D9D6CF',
+            fg: '#0A0A0A',
+            acc: '#E8622C',
+            kick: 'Избранное',
+            h: 'Сообщим,<br><em>когда вернётся</em>',
+            deco: '♡',
+            scr: `${status()}<div class="top"><div class="brand">ИЗБРАННОЕ</div><div class="bag">4</div></div>
+          <div class="fav">${['beanie', 'bag', 'tee', 'cargo']
+            .map((id, k) => {
+              const it = by(id);
+              return `<div><div class="tile">${it.svg}<i class="heart">♥</i>${k === 0 ? '<span class="back-in">Снова в наличии</span>' : k === 3 ? '<span class="soon">Ждём · 36</span>' : ''}</div><small>${it.brand}</small><b>${it.name}</b><em>${rub(it.price)}</em></div>`;
+            })
+            .join('')}</div>
+          ${tabbar(3)}`,
+          },
+          8: {
+            bg: '#ffffff',
+            fg: '#0A0A0A',
+            acc: '#E8622C',
+            kick: 'Оплата',
+            h: 'Apple Pay —<br><em>одно касание</em>',
+            deco: 'PAY',
+            scr: `${status()}<div class="top"><div class="brand">КОРЗИНА</div><div class="back">✕</div></div>
+          ${[
+            ['hoodie', 'L'],
+            ['beanie', 'One size'],
+          ]
+            .map(([id, z]) => {
+              const it = by(id);
+              return `<div class="line"><div class="tile">${it.svg}</div><div><small>${it.brand}</small>${it.name}<em>${it.colorway} · ${z}</em></div><b>${rub(it.price)}</b></div>`;
+            })
+            .join('')}
+          <div class="dim"></div><div class="paysheet"><div class="h"> Pay <span>Отменить</span></div>
+          <div class="row"><span>Карта</span><b>•••• 4242</b></div><div class="row"><span>Доставка</span><b>Курьер, с примеркой</b></div>
+          <div class="tot"><span>Итого</span><span>${rub(by('hoodie').price + by('beanie').price)}</span></div><div class="side"><div class="bt">⏻</div>Дважды нажмите боковую кнопку</div></div>`,
+          },
+        }[n];
+        s.cls = 'seance';
+      } else {
+        const slide = (b, f, a, inner) => `<div class="sl" style="--b:${b};--f:${f};--a:${a}">${inner}</div>`;
+        const cover = slide(
+          '#121213',
+          '#fff',
+          '#FFBB38',
+          `<small>@anna.design · 1/6</small><h4>Почему тебя не лайкают на <em>Dribbble</em></h4><small>листай →</small>`,
+        );
+        const tip = (k, t, b = '#fff', f = '#222325', a = '#F2634C') =>
+          slide(b, f, a, `<small>${k + 1}/6</small><b>0${k}</b><p>${t}</p>`);
+        s = {
+          1: {
+            bg: '#E3271D',
+            fg: '#FFF7F2',
+            acc: '#FFBB38',
+            kick: 'Hey Sash!',
+            h: 'Наговори идею —<br><em>пост готов</em>',
+            scr: `${status()}<div class="s-top"><div class="s-logo">Hey, <b>Sash!</b></div><div class="s-av">А</div></div>
+          <div class="s-h">О чём сегодня пост?</div><div class="s-sub">Говори как другу — Саша разложит по слайдам</div>
+          <div class="s-field">Хочу рассказать, почему дизайнеров не лайкают на дриббле: показывают экраны, а не идею, нет истории до и после<span class="caret"></span></div>
+          <div class="wave">${[14, 26, 40, 22, 50, 34, 18, 44, 28, 54, 30, 16, 38, 24, 46, 20, 32, 12].map((h) => `<i style="height:${h}px"></i>`).join('')}</div>
+          <div class="mic"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1A7 7 0 0 0 19 12h-2z"/></svg></div>
+          <div class="s-hint">0:14 · идёт запись</div>`,
+          },
+          2: {
+            bg: '#121213',
+            fg: '#fff',
+            acc: '#FFBB38',
+            kick: 'Gemini внутри',
+            h: 'Карусель<br><em>за минуту</em>',
+            scr: `${status()}<div class="s-top"><div class="s-logo">Hey, <b>Sash!</b></div><div class="s-av">А</div></div>
+          <div class="s-ok"><i>✓</i>6 слайдов готово · 38 секунд</div>
+          <div class="carousel">${cover}${tip(1, 'Ты показываешь экраны, а не идею')}</div>
+          <div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="s-chip">Тон: дружеский</div><div class="s-chip">Тема: тёмная</div><div class="s-chip">@anna.design</div>
+          <div class="s-btn" style="margin-top:16px">Редактировать</div>`,
+          },
+          3: {
+            bg: '#FFFFFF',
+            fg: '#222325',
+            acc: '#E3271D',
+            kick: 'Редактор',
+            h: 'Правишь сам —<br><em>без дизайнера</em>',
+            scr: `${status()}<div class="s-top"><div class="s-av">←</div><div style="font-weight:600">Слайд 2 из 6</div><div class="s-av">⤴</div></div>
+          <div class="editor">${slide('#FFBB38', '#222325', '#222325', `<small>2/6</small><b>01</b><p class="sel">Ты показываешь экраны, а&nbsp;не идею</p>`)}</div>
+          <div class="toolbar"><div class="pal">${['#FFBB38', '#F2634C', '#B5CE4F', '#94CBFF', '#BF00FF', '#121213'].map((c, i) => `<i style="--c:${c}" class="${i ? '' : 'on'}"></i>`).join('')}</div>
+          <div class="tools"><div class="on"><b>Aa</b>Текст</div><div><b>◐</b>Цвет</div><div><b>▦</b>Шаблон</div><div><b>◰</b>Фото</div><div><b>↺</b>Отмена</div></div></div>`,
+          },
+          4: {
+            bg: '#FFBB38',
+            fg: '#121213',
+            acc: '#E3271D',
+            kick: 'Шаблоны',
+            h: 'Твой стиль<br><em>в каждом посте</em>',
+            scr: `${status()}<div class="s-h" style="font-size:28px">Шаблоны</div><div class="tabs"><span class="on">Все</span><span>Минимал</span><span>Яркие</span><span>Фото</span></div>
+          <div class="tgrid">
+            <div>${slide('#121213', '#fff', '#FFBB38', '<small>1/6</small><h4>Как я перестал <em>выгорать</em></h4>')}<span>Ночь</span></div>
+            <div>${slide('#EBF1F5', '#222325', '#221EE6', '<small>1/6</small><h4>5 ошибок в первом <em>MVP</em></h4>')}<span>Чистый</span></div>
+            <div>${slide('#F2634C', '#fff', '#121213', '<small>1/6</small><h4>Сохрани, чтобы не <em>потерять</em></h4>')}<span>Сигнал</span></div>
+            <div>${slide('#B5CE4F', '#222325', '#222325', '<small>1/6</small><h4>Утро <em>без телефона</em></h4>')}<span>Свежий</span></div>
+          </div>`,
+          },
+          5: {
+            bg: '#E3271D',
+            fg: '#FFF7F2',
+            acc: '#121213',
+            kick: 'Экспорт',
+            h: 'Сразу<br><em>в Instagram</em>',
+            scr: `${status()}<div class="s-top"><div class="s-av">←</div><div style="font-weight:600">Готово к публикации</div><div class="s-av">⋯</div></div>
+          <div class="thumbs">${cover}${tip(1, 'Экраны вместо идеи', '#FFBB38')}${tip(2, 'Нет истории', '#fff')}${tip(3, 'Шот без контекста', '#EBF1F5')}</div>
+          <div class="exp"><h5>Поделиться каруселью</h5><p>6 слайдов · PNG 1080 × 1350</p>
+            <div class="apps"><div><i style="background:linear-gradient(45deg,#F58529,#DD2A7B,#8134AF)">IG</i>Instagram</div><div><i style="background:#229ED9">TG</i>Telegram</div><div><i style="background:#222325">↓</i>Фото</div><div><i style="background:#EBF1F5;color:#222325">ZIP</i>Архив</div></div>
+            <div class="s-btn red">Опубликовать в Instagram</div></div>`,
+          },
+        }[n];
+        s.cls = 'sash';
+        s.scrCls = 's-scr';
+      }
+      document.getElementById('root').innerHTML =
+        `<div class="shot ${s.cls}" style="--bg:${s.bg};--fg:${s.fg};--acc:${s.acc}">
+    ${s.deco ? `<div class="deco">${s.deco}</div>` : ''}<div class="head"><div class="kick"><i></i>${s.kick}</div><h1>${s.h}</h1></div>
+    <div class="phone"><div class="scr ${s.scrCls || ''}">${s.scr}</div></div></div>`;
+    </script>
+  </body>
+</html>

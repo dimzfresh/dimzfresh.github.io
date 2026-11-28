@@ -1,0 +1,21 @@
+.os {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: radial-gradient(120% 90% at 70% 40%, #17141a 0%, #0c0c10 60%);
+  color: var(--fg);
+}
+
+/* Тач-экраны: зоны касания не меньше 44px (видимый размер не меняется) */
+@media (pointer: coarse) {
+  .lang-switch button::after,
+  .get::after {
+    content: '';
+    position: absolute;
+    inset: -8px;
+  }
+
+  .get {
+    position: relative;
+  }
+}

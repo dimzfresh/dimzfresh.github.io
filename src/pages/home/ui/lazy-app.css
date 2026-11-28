@@ -1,0 +1,13 @@
+.app-error {
+  display: grid;
+  place-items: center;
+  gap: 16px;
+  min-height: 60vh;
+  padding: 32px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.app-error p {
+  margin: 0;
+}

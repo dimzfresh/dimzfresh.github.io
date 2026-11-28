@@ -1,0 +1,58 @@
+/* Терминал */
+.term {
+  min-height: 100%;
+  padding: 18px 20px 24px;
+  background: #0b0b0e;
+  color: #d7d4cc;
+  font: 13.5px/1.7 var(--mono);
+}
+
+.term p {
+  margin: 0;
+}
+
+.term-p {
+  color: #3ddc84;
+}
+
+.term-out section {
+  margin: 14px 0;
+}
+
+.term-h {
+  color: #e8622c;
+}
+
+.term-k {
+  color: #7d88a8;
+  white-space: pre;
+}
+
+.term-tag {
+  display: inline-block;
+  margin: 0 10px 0 0;
+}
+
+.term-tag::after {
+  content: ',';
+  color: #555;
+}
+
+.term-tag:last-child::after {
+  content: '';
+}
+
+.caret {
+  display: inline-block;
+  width: 8px;
+  height: 15px;
+  vertical-align: -2px;
+  background: #d7d4cc;
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.25;
+  }
+}

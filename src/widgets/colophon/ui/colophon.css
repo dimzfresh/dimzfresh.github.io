@@ -1,0 +1,61 @@
+.colophon {
+  padding: 140px var(--pad) 40px;
+}
+
+.col-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 48px;
+}
+
+.col-head .sec-title {
+  margin: 0;
+}
+
+.col-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  margin: 0;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+.col-grid > div {
+  background: var(--bg);
+  padding: 26px 26px 30px;
+}
+
+.col-grid dt {
+  font: 500 11px var(--sans);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.col-grid dd {
+  margin: 0;
+  font-size: 17px;
+}
+
+@media (width <= 960px) {
+  .col-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.win-body .colophon {
+  padding: 32px 28px 40px;
+}
+
+@container (max-width: 900px) {
+  .col-grid {
+    grid-template-columns: 1fr;
+  }
+}
