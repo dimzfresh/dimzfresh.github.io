@@ -1,0 +1,29 @@
+/* Иконка проекта в шапке кейса: картинка или буква на тёмном фоне */
+.app-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 17px;
+  box-shadow: 0 12px 40px rgb(0 0 0 / 35%);
+  flex: none;
+  margin-bottom: 14px;
+}
+
+.text-icon {
+  display: grid;
+  place-items: center;
+  background: #0a0a0a;
+  color: #fff;
+  font: 800 34px/1 var(--sans);
+  position: relative;
+}
+
+.text-icon::after {
+  content: '';
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e8622c;
+}

@@ -1,0 +1,185 @@
+.filters {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.filters button {
+  border: 1px solid var(--line);
+  background: #fff;
+  padding: 9px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.filters button.on {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 34px 14px;
+}
+
+.card .ph {
+  position: relative;
+  aspect-ratio: 4/5;
+  background: var(--tile);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.card .ph svg {
+  width: 68%;
+  transition: transform 0.8s var(--ease);
+}
+
+@media (hover: hover) {
+  .card:hover .ph svg {
+    transform: scale(1.07);
+  }
+}
+
+.card .badge {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  background: #fff;
+  font: 700 10px var(--sans);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 5px 8px;
+}
+
+.card .quick {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  background: #fff;
+  padding: 10px;
+  transform: translateY(130%);
+  transition: transform 0.4s var(--ease);
+}
+
+@media (hover: hover) {
+  .card:hover .quick,
+  .card:focus-within .quick {
+    transform: none;
+  }
+}
+
+.quick p {
+  margin: 0 0 8px;
+  font: 700 10px var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.quick div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.quick button {
+  border: 1px solid var(--line);
+  background: #fff;
+  min-width: 38px;
+  padding: 7px 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+@media (hover: hover) {
+  .quick button:hover {
+    background: var(--ink);
+    color: #fff;
+  }
+}
+
+.quick button.out {
+  color: #c4c4c4;
+  text-decoration: line-through;
+  pointer-events: none;
+}
+
+.card .meta {
+  padding-top: 12px;
+  cursor: pointer;
+  display: block;
+  width: 100%;
+}
+
+.card .meta small {
+  display: block;
+  font: 800 11px var(--sans);
+  letter-spacing: 0.14em;
+}
+
+.card .meta span {
+  display: block;
+}
+
+.card .meta em {
+  display: block;
+  font-style: normal;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.card .meta b {
+  display: block;
+  margin-top: 6px;
+  font-weight: 600;
+}
+
+@media (width <= 980px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .card .quick {
+    display: none;
+  }
+}
+
+@media (hover: hover) {
+  .card:hover .pimg {
+    transform: scale(1.04);
+  }
+}
+
+.ph-open,
+.card .meta {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ph-open {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+}
+
+.quick button:disabled {
+  cursor: default;
+}
+
+@media (width <= 600px) {
+  .filters button {
+    min-height: 40px;
+  }
+}

@@ -1,0 +1,108 @@
+.dock {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  z-index: 900;
+  transform: translateX(-50%);
+}
+
+.dock ul {
+  list-style: none;
+  margin: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 22px;
+  background: rgb(30 30 38 / 50%);
+  backdrop-filter: blur(26px) saturate(1.6);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 10%),
+    0 20px 50px -14px rgb(0 0 0 / 60%);
+}
+
+.dock li {
+  display: flex;
+}
+
+.dock-sep {
+  width: 1px;
+  align-self: stretch;
+  margin: 6px 4px;
+  background: rgb(255 255 255 / 15%);
+}
+
+.dock-btn {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform-origin: bottom center;
+  transition: transform 0.25s var(--ease);
+}
+
+@media (hover: hover) {
+  .dock-btn:hover {
+    transform: translateY(-10px) scale(1.28);
+  }
+}
+
+@media (hover: hover) {
+  .dock li:hover + li .dock-btn,
+  .dock li:has(+ li:hover) .dock-btn {
+    transform: translateY(-4px) scale(1.12);
+  }
+}
+
+.dock-btn.running::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: rgb(243 239 231 / 80%);
+}
+
+.dock-tip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 12px);
+  transform: translateX(-50%) scale(0.85);
+  padding: 5px 10px;
+  border-radius: 7px;
+  background: rgb(28 28 34 / 90%);
+  color: #f3efe7;
+  font: 12px var(--sans);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 10%);
+  transition:
+    opacity 0.15s,
+    transform 0.15s;
+}
+
+@media (hover: hover) {
+  .dock-btn:hover .dock-tip,
+  .dock-btn:focus-visible .dock-tip {
+    opacity: 1;
+    transform: translateX(-50%) scale(0.78);
+  }
+}
+
+.dock-btn:focus-visible {
+  outline: 2px solid #e8622c;
+  outline-offset: 4px;
+  border-radius: 14px;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .dock ul {
+    backdrop-filter: none;
+    background: #18181d;
+  }
+}

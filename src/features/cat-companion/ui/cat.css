@@ -1,0 +1,386 @@
+.cat-stage {
+  min-height: 620px;
+  border-radius: 36px;
+  background: linear-gradient(160deg, #1e1b5a, #141239 60%);
+  border: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 40px;
+  overflow: hidden;
+  position: relative;
+  padding-bottom: 104px;
+}
+
+.cat {
+  position: relative;
+  justify-self: center;
+  width: min(300px, 70vw);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.cat img {
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+.cat .wear {
+  position: absolute;
+  inset: 0;
+}
+
+.cat.boing {
+  animation: boing 0.6s var(--ease);
+}
+
+@keyframes boing {
+  30% {
+    transform: scale(1.06, 0.94) translateY(6px);
+  }
+
+  60% {
+    transform: scale(0.97, 1.04) translateY(-10px);
+  }
+}
+
+.cat-bubble {
+  position: absolute;
+  left: 40px;
+  top: 40px;
+  max-width: 300px;
+  padding: 16px 20px;
+  border-radius: 22px 22px 22px 6px;
+  background: #2a2672;
+  font:
+    700 17px/1.35 Nunito,
+    var(--sans);
+  box-shadow: 0 6px 0 #1e1b5a;
+  z-index: 2;
+}
+
+.cat-bubble.pop {
+  animation: pop 0.4s var(--ease);
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.9);
+  }
+
+  60% {
+    transform: scale(1.04);
+  }
+}
+
+.wardrobe {
+  position: absolute;
+  left: 40px;
+  bottom: 40px;
+  display: flex;
+  gap: 6px;
+  z-index: 2;
+  right: 40px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 6px;
+  mask-image: linear-gradient(to right, #000 85%, transparent);
+}
+
+.wardrobe button {
+  font:
+    800 14px Nunito,
+    var(--sans);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 0;
+  background: #2a2672;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #1e1b5a;
+  flex: none;
+}
+
+.wardrobe button.on {
+  background: #f6c768;
+  color: #1e1b4b;
+  box-shadow: 0 4px 0 #c97e1e;
+}
+
+.wardrobe button:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #1e1b5a;
+}
+
+.cal-cards {
+  display: grid;
+  gap: 14px;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+.cal-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  border-radius: 26px;
+  background: #221f5c;
+  box-shadow: 0 6px 0 #1a1750;
+  font-family: Nunito, var(--sans);
+  transform: translateX(40px);
+  opacity: 0;
+  transition:
+    transform 0.8s var(--ease),
+    opacity 0.8s;
+}
+
+.cat-stage.in .cal-card {
+  transform: none;
+  opacity: 1;
+}
+
+.cat-stage.in .cal-card:nth-child(2) {
+  transition-delay: 0.12s;
+}
+
+.cat-stage.in .cal-card:nth-child(3) {
+  transition-delay: 0.24s;
+}
+
+.cal-card i {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  font-size: 20px;
+  background: color-mix(in srgb, var(--c) 25%, #221f5c);
+  color: var(--c);
+  flex: none;
+}
+
+.cal-card b {
+  display: block;
+  font-weight: 800;
+  font-size: 17px;
+}
+
+.cal-card span {
+  color: #aaa5dc;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+@media (width <= 960px) {
+  .cat-stage {
+    grid-template-columns: 1fr;
+    padding: 110px 20px 90px;
+    gap: 30px;
+  }
+
+  .cat-bubble {
+    left: 20px;
+    right: 20px;
+    top: 20px;
+    max-width: none;
+  }
+
+  .wardrobe {
+    left: 20px;
+    bottom: 20px;
+  }
+}
+
+/* На телефоне кот компактнее, чтобы влезали реплики и карточки дня */
+@media (width <= 600px) {
+  .cat {
+    width: min(190px, 52vw);
+  }
+
+  .cat-stage {
+    min-height: 0;
+    padding: 96px 18px 116px;
+  }
+
+  .cat-bubble {
+    font-size: 15px;
+    padding: 13px 16px;
+  }
+}
+
+@container (max-width: 600px) {
+  .cat {
+    width: min(190px, 52vw);
+  }
+}
+
+/* Интерактив как на лендинге: частицы, мурчание, сон, счётчик, гардероб */
+
+.cat.purring {
+  animation: purr 0.18s ease-in-out infinite alternate;
+}
+
+@keyframes purr {
+  to {
+    transform: scale(1.012) translateY(-1px);
+  }
+}
+
+.zzz {
+  position: absolute;
+  left: 64%;
+  top: 8%;
+  font:
+    900 22px Nunito,
+    var(--sans);
+  color: #f6c768;
+  pointer-events: none;
+}
+
+.zzz i {
+  position: absolute;
+  font-style: normal;
+  opacity: 0;
+  animation: zfloat 3.6s ease-in infinite;
+}
+
+.zzz i:nth-child(2) {
+  animation-delay: 1.2s;
+  font-size: 17px;
+}
+
+.zzz i:nth-child(3) {
+  animation-delay: 2.4s;
+  font-size: 26px;
+}
+
+@keyframes zfloat {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(26px, -60px);
+  }
+}
+
+.particle {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  animation: rise 1.6s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+.particle svg {
+  display: block;
+  width: var(--size, 20px);
+  height: var(--size, 20px);
+  fill: currentcolor;
+}
+
+@keyframes rise {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.4);
+  }
+
+  15% {
+    opacity: 1;
+    transform: translate(-50%, -80%) scale(1.1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx)), -260%) rotate(var(--rot)) scale(0.9);
+  }
+}
+
+/* Счётчик — в потоке под котом, чтобы не наезжать на лапы */
+.cat-count {
+  grid-column: 1;
+  grid-row: 2;
+  justify-self: center;
+  margin: 4px 0 0;
+  text-align: center;
+  font:
+    700 13px Nunito,
+    var(--sans);
+  color: #aaa5dc;
+}
+
+.wardrobe::-webkit-scrollbar {
+  display: none;
+}
+
+@media (width <= 960px) {
+  .wardrobe {
+    right: 20px;
+  }
+}
+
+@container (max-width: 900px) {
+  .wardrobe {
+    left: 20px;
+    right: 20px;
+  }
+}
+
+@media (width <= 960px) {
+  .cat-stage {
+    padding-bottom: 90px;
+  }
+
+  .cat,
+  .cat-count,
+  .cal-cards {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .cat-count {
+    margin-top: -18px;
+  }
+}
+
+@media (width <= 600px) {
+  .cat-stage {
+    padding-bottom: 86px;
+  }
+}
+
+@container (max-width: 900px) {
+  .cat-stage {
+    grid-template-columns: 1fr;
+  }
+
+  .cat,
+  .cat-count,
+  .cal-cards {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .cat-count {
+    margin-top: -18px;
+  }
+}
+
+/* Ряд нарядов прокручивается — показываем это затуханием у края */

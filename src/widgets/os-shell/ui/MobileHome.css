@@ -1,0 +1,63 @@
+.m-home {
+  min-height: 100svh;
+  padding: 14px 18px 120px;
+  background: radial-gradient(120% 70% at 80% 0%, rgb(232 98 44 / 25%), transparent 60%), #0c0c10;
+}
+
+.m-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 8px 18px;
+  font-size: 15px;
+  view-transition-name: os-statusbar;
+}
+
+.m-status span {
+  font: 12px var(--sans);
+  color: rgb(243 239 231 / 55%);
+}
+
+.m-status-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+@media (width >= 600px) {
+  .m-home {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 24px 36px 150px;
+  }
+}
+
+.m-home,
+.m-home * {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.m-home button:focus:not(:focus-visible),
+.m-home a:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.m-home button,
+.m-home a {
+  touch-action: manipulation;
+}
+
+@media (width <= 599px) {
+  .m-home {
+    padding-top: max(14px, env(safe-area-inset-top));
+  }
+}
+
+/* Смена языка: статус-бар меняется мгновенно, без растворения */
+::view-transition-old(os-statusbar) {
+  display: none;
+}
+
+::view-transition-new(os-statusbar) {
+  animation: none;
+}
