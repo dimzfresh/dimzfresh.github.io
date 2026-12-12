@@ -1,43 +1,22 @@
-# dimzfresh.github.io
+# freshApps
 
-Personal portfolio of Dmitrii Ziablikov, styled as an operating system, plus the SÉANCE demo web store.
+[Portfolio](https://dimzfresh.github.io/) · [SÉANCE demo](https://dimzfresh.github.io/seance/) · [Architecture](docs/ARCHITECTURE.md)
 
-## Stack
+A desktop-style portfolio and a fictional storefront built with React, TypeScript and Vite. Both pages support English and Russian.
 
-React 19 · TypeScript (strict) · Vite · Vitest · ESLint (typescript-eslint, React hooks / Compiler rules, FSD boundaries) · Steiger · Stylelint · Prettier · GitHub Actions → GitHub Pages.
+## Local development
 
-## Architecture: Feature-Sliced Design
+Use Node.js 22.12+ and npm.
 
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the layer diagram and the key decisions.
-
-```
-src/
-  app/        global styles and themes
-  pages/      home (the OS shell), seance (demo store): entry points and composition
-  widgets/    os-shell (desktop, dock, menu bar, mobile home), os-apps, case-section, services, team, stack, colophon
-  features/   window-manager and interactive showcases: terrain-showcase, cat-companion, carousel-generator, seance-prototype
-  entities/   project, product: types, data and small entity UI
-  shared/     config, i18n (RU/EN), lib (hooks, storage, fonts), ui (buttons, icons, avatar…)
+```sh
+npm ci
+npm run dev
 ```
 
-A layer imports only from layers below it (enforced by ESLint). Every slice exposes its public API through `index.ts`.
-Entry points live in `src/app/entries`.
-Content (projects, services, stack, products) lives in typed bilingual models; the UI only renders it.
-Every case study is rendered by one `CaseSection`; its showcase is passed in as a slot.
-Window contents are lazy-loaded chunks that are preloaded in the background after first paint.
+| Command           | Result                                              |
+| ----------------- | --------------------------------------------------- |
+| `npm run check`   | Formatting, lint, layer boundaries, types and tests |
+| `npm run build`   | Static pages in `dist/`                             |
+| `npm run preview` | Serve the production build locally                  |
 
-## Commands
-
-```bash
-npm install          # also installs the pre-commit hook (husky + lint-staged)
-npm run dev          # http://localhost:5173
-npm run check        # Prettier, ESLint, Stylelint, Steiger, TypeScript, Vitest
-npm run format       # format everything with Prettier
-npm run build        # dist/: / and /seance/
-```
-
-Pull requests run `.github/workflows/ci.yml`; a push to `main` runs `npm run check` and deploys via `.github/workflows/deploy.yml`.
-Repository settings → Pages → Source: **GitHub Actions**.
-
-`tools/` holds helpers that are not part of the build: App Store screenshots, the link preview image and the avatar.
-SÉANCE product photos were generated for the concept; brands and products are fictional.
+[Entry points](src/app/entries/) · [Page layouts](src/pages/) · [Project and product data](src/entities/) · [Pages deployment](.github/workflows/deploy.yml)
