@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111316">
+  <title>Yangi в 1С:УТ · От заказа до задания снабжению</title>
+  <meta name="description" content="Как Yangi проверяет заказ клиента, добавляет в тестовую копию 1С кнопку «Запрос в снабжение» и сверяет задание с заказом.">
+  <meta property="og:title" content="Yangi в 1С:УТ · От заказа до задания снабжению">
+  <meta property="og:image" content="https://dimzfresh.github.io/yangi/preview.jpg">
+  <meta property="og:locale" content="ru_RU">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%239cbaff' d='M1 4h7l6 10-4 6zm22 0h7L16 28H9zm0 17h7v7h-7z'/%3E%3C/svg%3E">
+  <style>
+    * {box-sizing:border-box}
+    body {margin:0;color:#f1f3f6;background:#111316;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color-scheme:dark}
+    main {width:min(94%, 1280px, max(850px, calc((100svh - 172px) * 1.7778)));margin:0 auto;padding:clamp(18px,3vh,42px) 0}
+    header,nav,a,button {display:flex;align-items:center;gap:10px}
+    header {margin-bottom:18px;gap:16px}
+    strong {display:flex;align-items:center;gap:6px;letter-spacing:-.05em;font-size:23px}
+    svg {color:#9cbaff}
+    h1 {margin:0;font-size:clamp(16px,1.7vw,21px);font-weight:500;letter-spacing:-.02em;border-left:1px solid #44474d;padding-left:16px}
+    small {margin-left:auto;color:#b1b8c5;font-size:14px;white-space:nowrap}
+    video {display:block;width:100%;aspect-ratio:16/9;background:#08090b;border-radius:12px;box-shadow:0 0 0 1px #34383f}
+    nav {margin-top:14px;gap:10px 24px;flex-wrap:wrap}
+    button,a {background:transparent;border:0;color:#c5cbd6;cursor:pointer;font:inherit;text-decoration:none;padding:9px 0}
+    span {color:#99b7ff;font-variant-numeric:tabular-nums;font-size:14px}
+    a {margin-left:auto;font-size:14px;color:#aab1bd}
+    :is(button,a):hover,button[aria-current] {color:white;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#99b7ff}
+    :focus-visible {outline:2px solid #99b7ff;outline-offset:3px}
+    @media(max-width:800px){main{width:93%} header{flex-wrap:wrap;gap:6px} h1{order:3;flex-basis:100%;padding:0;border:0;font-size:19px} nav{display:grid;gap:0} a{margin:8px 0 0} video{border-radius:8px} }
+    @media(orientation:landscape) and (max-height:520px){header{display:none}main{padding-top:0;width:min(100%,177svh)}}
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <strong><svg width="25" height="25" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M1 4h7l6 10-4 6zm22 0h7L16 28H9zm0 17h7v7h-7z"/></svg>yangi</strong>
+      <h1>От заказа до задания снабжению</h1>
+      <small>1С:УТ 11.5 · 1:31</small>
+    </header>
+    <video aria-label="Демонстрация Yangi в тестовой копии 1С" controls playsinline preload="metadata" poster="preview.jpg" src="Yangi-1C-v9.mp4"></video>
+    <nav aria-label="Эпизоды видео">
+      <button data-time="16"><span>0:16</span>Проверка заказа</button>
+      <button data-time="46"><span>0:46</span>Установка расширения</button>
+      <button data-time="66"><span>1:06</span>Сверка задания</button>
+      <a href="Yangi-1C-v9.mp4" download>Скачать MP4 · 12 МБ ↓</a>
+    </nav>
+  </main>
+  <script>
+    const video = document.querySelector('video');
+    const buttons = [...document.querySelectorAll('button[data-time]')];
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        video.currentTime = Number(button.dataset.time);
+        video.play().catch(() => video.focus());
+      });
+    }
+    video.addEventListener('timeupdate', () => {
+      const current = buttons.filter(button => video.currentTime >= Number(button.dataset.time)).pop();
+      for (const button of buttons) {
+        if (button === current) button.setAttribute('aria-current', 'time');
+        else button.removeAttribute('aria-current');
+      }
+    });
+  </script>
+</body>
+</html>
